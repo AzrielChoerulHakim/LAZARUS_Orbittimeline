@@ -1,15 +1,7 @@
-# Orbit Timeline — baseline terkunci
+# Orbit Timeline — baseline terkunci, revisi identitas 2
 
-**Status: LOCKED — 4 Desember 2026.** Instruksi pemilik: pelajari dan kunci versi ini. Jangan ubah konsep, bahasa visual, palet, struktur narasi, tipografi, aset atau mekanisme scroll tanpa instruksi eksplisit pemilik. Perbaikan teknis yang diizinkan juga harus menjaga identitas ini. Lock adalah aturan pengembangan terdokumentasi, bukan branch protection atau pengesahan hasil visual.
+Status LOCKED setelah revisi yang diotorisasi pemilik pada 4 Desember 2026. Baseline sebelumnya: `3696cace32c286b67f6bd922e4f4bd6586e702ce`. Entry point index.html.
 
-## Identitas yang dipertahankan
-Portofolio profesional; putih, hitam, indigo; roda enam tahun yang berputar mengikuti scroll dengan tombol langsung.
-Bahasa Indonesia, profil dan proyek ilustratif, kredit foto sumber pada halaman. Tidak ada testimoni klien nyata yang diklaim.
+CV riset kebijakan: kronologi dibaca seperti daftar berkas kerja, setiap tahap memiliki contoh keluaran yang nyata dan jelas berstatus simulasi.
 
-## Sumber kanonis
-- Entry point independen: `index.html` (HTML, CSS, JS mandiri).
-- Sumber [galeri Lazarus Dev](https://github.com/AzrielChoerulHakim/lazarusdev/blob/ebe5c4a8f467e56edbaba726e7439512c7a27791/desain/orbit-timeline.html), commit `ebe5c4a8f467e56edbaba726e7439512c7a27791`, blob `ada6c642c05bec0ff9bdcdfc4994daa2a1444723`.
-- Perubahan transfer saja: link galeri dan pemesanan absolut serta marker release `orbit-timeline-locked-20261204`. Tidak ada redesign atau perubahan perilaku visual.
-
-## QA
-Commit transfer bukan bukti lulus visual. Browser, mobile fisik, pemuatan gambar eksternal, deployment dan aksesibilitas perlu verifikasi terpisah. Jangan menyatakan lulus tanpa bukti.
+Tipografi: Atkinson Hyperlegible. Palet dan mekanisme visual utama dipertahankan. Perubahan hanya pematangan profil, artefak ilustratif, diksi, hierarki type, serta koreksi teknis yang terkait. Jangan redesign atau mengganti identitas tanpa instruksi eksplisit. Tidak ada klaim klien nyata. Lihat TYPE_SPEC.md dan TONE_OF_VOICE.md untuk keputusan terbaru. Dokumen kontrak lama jika ada merupakan arsip historis. Penguncian bukan branch protection, dan bukan pengesahan QA. Browser, pemuatan foto/font, serta visual QA belum dinyatakan lolos.
