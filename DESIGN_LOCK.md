@@ -9,3 +9,8 @@ Tipografi: Atkinson Hyperlegible. Palet dan mekanisme visual utama dipertahankan
 ## Revisi komposisi visual r3
 Otorisasi pemilik 4 Desember 2026: Replace arbitrary round portrait crop with natural 3:2 print. Radial navigator simplified to a single orbit plus subtle inner guide; nodes are flat, active dot not oversized glow, 44px targets kept. Central type and mobile sticky footprint reduced; reading notes use whitespace rather than boxed border.
 Baseline sebelumnya: `f406e4102c47808974a3509a201893513f1dd606`. Palet, type family, substansi dan interaksi dominan dipertahankan. QA visual manual belum disahkan.
+
+## R4 — layout only
+# Orbit Timeline / layout r4
+
+Owner expressly requested layout only. Prior baseline c167b2ace910c13341a9f28cf5d764a1dfddc472. CSS-only change: narrower photo, aligned profile and opening, two-column year/content reading ledger, optically balanced wheel and chapters, deliberate mobile reading composition with reduced sticky footprint. Original typography, colors, photo, text, six-stage geometry and JavaScript preserved byte-for-byte. No new animations or content. Visual/mobile inspection pending. Lock retained.
