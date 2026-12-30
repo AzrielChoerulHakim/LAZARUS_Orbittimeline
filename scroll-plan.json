@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "Orbit Timeline",
+    "audience": "Gallery readers",
+    "readerJobs": [
+      "follow-chronology"
+    ],
+    "constraints": "Native anchors and stills without GPU",
+    "baseline": "semantic-document",
+    "goal": "Celestial Archaeology follows one ruined monument through seven camera compositions."
+  },
+  "evidence": [
+    {
+      "id": "F1",
+      "source": "Owner approved master prompt",
+      "claim": "Celestial Archaeology follows one ruined monument through seven camera compositions.",
+      "status": "verified",
+      "tags": []
+    }
+  ],
+  "selections": [],
+  "noScrollReason": "No imported mechanism. Native document offsets drive one original camera path.",
+  "rejected": [
+    {
+      "systemId": "radial-chronology",
+      "reason": "A wheel conceals fragment text on phones"
+    }
+  ],
+  "qa": {
+    "reviewedCommit": "",
+    "environment": "",
+    "checks": []
+  }
+}

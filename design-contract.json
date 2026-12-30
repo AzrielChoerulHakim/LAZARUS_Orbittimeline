@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "Orbit Timeline",
+    "audience": "Lazarus gallery visitors",
+    "primaryTask": "Follow the history of the ruin",
+    "thesis": "Celestial Archaeology follows one ruined monument through seven camera compositions."
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "Celestial Archaeology follows one ruined monument through seven camera compositions.",
+      "source": "Approved Celestial Archaeology script",
+      "status": "verified"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "A",
+      "name": "Celestial Archaeology",
+      "contentOrder": [
+        "The Silence",
+        "The Approach",
+        "The Discovery",
+        "The Anatomy",
+        "The Fragments",
+        "The Eclipse",
+        "The Return"
+      ],
+      "readingGrammar": "Sparse lyrical passages",
+      "media": "Procedural basalt annulus",
+      "interaction": "Scroll forwards or retrace fragments",
+      "evidenceIds": [
+        "F1"
+      ],
+      "tradeoff": "The title appears in chapter three"
+    }
+  ],
+  "selection": {
+    "conceptId": "A",
+    "reason": "Celestial Archaeology follows one ruined monument through seven camera compositions."
+  },
+  "signature": {
+    "description": "Missing sector frames planetary limb",
+    "evidenceIds": [
+      "F1"
+    ],
+    "benefit": "Recognise the same broken arch at different distances",
+    "fallback": "Inline engraving and normal document flow"
+  },
+  "decisions": [
+    {
+      "choice": "Single persistent world",
+      "benefit": "Recognise the same broken arch at different distances",
+      "tradeoff": "The title appears in chapter three",
+      "evidenceIds": [
+        "F1"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "pattern": "Neon orbit trails",
+      "reason": "Distracts from fracture edges"
+    },
+    {
+      "pattern": "HUD panels",
+      "reason": "Distracts from fracture edges"
+    },
+    {
+      "pattern": "Generic card grids",
+      "reason": "Distracts from fracture edges"
+    }
+  ],
+  "comparison": {
+    "projects": [],
+    "note": "Glacial Archive obscures basalt grain. Extinct Furnace overwhelms the eclipse."
+  },
+  "typography": {
+    "spec": "TYPE_SPEC.md",
+    "contentSource": "Approved Celestial Archaeology script",
+    "specimens": [
+      {
+        "id": "specimen-gallery",
+        "path": "src/specimen-gallery.html",
+        "content": "Orbit Timeline. A fractured orbital monument."
+      },
+      {
+        "id": "lyrical-narrative",
+        "path": "src/lyrical-narrative.html",
+        "content": "Orbit Timeline. A fractured orbital monument."
+      },
+      {
+        "id": "chronological-ledger",
+        "path": "src/chronological-ledger.html",
+        "content": "Orbit Timeline. A fractured orbital monument."
+      }
+    ],
+    "chosenId": "lyrical-narrative",
+    "reason": "Phrases pause between changes in scale",
+    "fontRights": "SIL OFL",
+    "fallback": "Georgia and Arial",
+    "grammarPlan": {
+      "schemaVersion": 1,
+      "readerTask": "Follow a vanished structure",
+      "taskTags": [
+        "read",
+        "follow"
+      ],
+      "thesis": "Celestial Archaeology follows one ruined monument through seven camera compositions.",
+      "contentSource": "Approved Celestial Archaeology script",
+      "language": "en-GB",
+      "specimens": [
+        {
+          "grammarId": "specimen-gallery",
+          "specimenId": "specimen-gallery",
+          "readingOrder": "object then caption",
+          "composition": "centred",
+          "hierarchy": "caption below",
+          "rationale": "Recognise the same broken arch at different distances",
+          "tradeoff": "The title appears in chapter three"
+        },
+        {
+          "grammarId": "lyrical-narrative",
+          "specimenId": "lyrical-narrative",
+          "readingOrder": "phrase then reveal",
+          "composition": "asymmetric",
+          "hierarchy": "large serif",
+          "rationale": "Recognise the same broken arch at different distances",
+          "tradeoff": "The title appears in chapter three"
+        },
+        {
+          "grammarId": "chronological-ledger",
+          "specimenId": "chronological-ledger",
+          "readingOrder": "index then event",
+          "composition": "aligned rows",
+          "hierarchy": "number first",
+          "rationale": "Recognise the same broken arch at different distances",
+          "tradeoff": "The title appears in chapter three"
+        }
+      ],
+      "roles": [
+        {
+          "id": "title",
+          "purpose": "title",
+          "example": "Orbit Timeline",
+          "family": "Bodoni Moda",
+          "license": "OFL",
+          "source": "Google Fonts",
+          "fallback": "Georgia",
+          "size": "7vw",
+          "leading": "1",
+          "tracking": "-0.04em",
+          "measure": "12ch",
+          "mobile": "Wrap in flow"
+        },
+        {
+          "id": "body",
+          "purpose": "body",
+          "example": "A fractured orbital monument.",
+          "family": "Inter",
+          "license": "OFL",
+          "source": "Google Fonts",
+          "fallback": "Arial",
+          "size": "1rem",
+          "leading": "1.6",
+          "tracking": "normal",
+          "measure": "38ch",
+          "mobile": "Wrap in flow"
+        },
+        {
+          "id": "navigation",
+          "purpose": "navigation",
+          "example": "Chapters",
+          "family": "IBM Plex Mono",
+          "license": "OFL",
+          "source": "Google Fonts",
+          "fallback": "monospace",
+          "size": "0.75rem",
+          "leading": "1.4",
+          "tracking": "normal",
+          "measure": "38ch",
+          "mobile": "Wrap in flow"
+        }
+      ],
+      "comparison": {
+        "status": "unavailable",
+        "notes": "No prior archaeological series"
+      }
+    }
+  },
+  "voice": {
+    "spec": "TONE_OF_VOICE.md",
+    "language": "en-GB",
+    "tone": "editorial-intellectual",
+    "audience": "Gallery readers",
+    "pronouns": "third person",
+    "rationale": "Observe only surviving traces",
+    "source": "Approved Celestial Archaeology script",
+    "evidenceIds": [
+      "F1"
+    ],
+    "preferred": [
+      "remnants",
+      "basalt"
+    ],
+    "avoid": [
+      "unlock",
+      "experience"
+    ],
+    "samples": [
+      {
+        "id": "opening",
+        "copy": "Not everything that disappears is lost."
+      },
+      {
+        "id": "evidence",
+        "copy": "The outer shell has eroded."
+      },
+      {
+        "id": "action",
+        "copy": "Return to the beginning."
+      }
+    ],
+    "approval": "editorial-draft"
+  },
+  "mobile": {
+    "spec": "DESIGN_LOCK.md",
+    "readingOrder": "Image over prose",
+    "illustrationPolicy": "Upper field",
+    "motionFallback": "Inline engraving and normal document flow",
+    "riskAreas": [
+      "short landscape",
+      "long labels"
+    ],
+    "sections": [
+      "The Silence",
+      "The Approach",
+      "The Discovery",
+      "The Anatomy",
+      "The Fragments",
+      "The Eclipse",
+      "The Return"
+    ]
+  },
+  "qa": {
+    "commit": "",
+    "environment": "",
+    "screenshots": [],
+    "mobileInspections": [],
+    "checks": [],
+    "reviews": [],
+    "independentReview": {
+      "status": "not-tested",
+      "notes": ""
+    }
+  }
+}

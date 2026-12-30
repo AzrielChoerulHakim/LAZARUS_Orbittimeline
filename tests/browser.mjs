@@ -1,1 +1,58 @@
-import {chromium} from 'playwright';import assert from 'node:assert/strict';import fs from 'node:fs/promises';await fs.mkdir('proof',{recursive:true});const browser=await chromium.launch();try{for(const [width,height] of [[320,640],[360,700],[390,844],[412,760],[640,800],[768,1024],[844,390],[1024,768],[1440,900]]){const p=await browser.newPage({viewport:{width,height}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('http://127.0.0.1:8000/',{waitUntil:'domcontentloaded'});await p.locator('.orbit-ring').scrollIntoViewIfNeeded();await p.locator('button[data-state="2"]').click();assert.equal(await p.locator('#state-title').innerText(),'Portofolio');assert.equal(await p.locator('.orbit-ring').getAttribute('data-progress'),'2.000');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width);if(width<800){const g=await p.evaluate(()=>{const stage=document.querySelector('.wheel-stage'),r=stage.getBoundingClientRect(),chapters=document.querySelector('.chapters').getBoundingClientRect();return {position:getComputedStyle(stage).position,disjoint:r.bottom<=chapters.top+1,nodes:[...document.querySelectorAll('.nodes button')].every(b=>{const q=b.getBoundingClientRect();return q.top>=r.top-1&&q.bottom<=r.bottom+1&&q.left>=r.left-1&&q.right<=r.right+1}),year:[...document.querySelectorAll('.chapter .year')].every(y=>getComputedStyle(y).whiteSpace==='nowrap')}});assert.equal(g.position,'static');assert(g.disjoint,'wheel overlays chapter');assert(g.nodes,'node outside wheel stage');assert(g.year,'wrapped year');for(const id of ['tahun-2021','tahun-2025','tahun-2026']){await p.locator('#'+id).scrollIntoViewIfNeeded();const disjoint=await p.evaluate(()=>document.querySelector('.wheel-stage').getBoundingClientRect().bottom<=document.querySelector('.chapters').getBoundingClientRect().top+1);assert(disjoint,'wheel covers ledger during scroll');if(width===390)await p.screenshot({path:'proof/'+id+'-390.png'})}}await p.screenshot({path:'proof/full-'+width+'x'+height+'.png',fullPage:true});assert.deepEqual(errors,[]);await p.close()}}finally{await browser.close()}
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {mkdir} from 'node:fs/promises'
+const url='http://orbit.test/'
+async function serve(page){
+ await page.route(url+'**',route=>{
+   const path=new URL(route.request().url()).pathname.slice(1)||'index.html'
+   return /^(index.html|src\/[\w.-]+)$/.test(path)?route.fulfill({path}):route.abort()
+ })
+ if(process.env.OFFLINE)await page.route('https://**',r=>r.abort())
+}
+const b=await chromium.launch(process.env.QA_BROWSER?{executablePath:process.env.QA_BROWSER,args:(await import('@sparticuz/chromium')).default.args}:{args:['--enable-unsafe-swiftshader']})
+try{
+ await mkdir('proof',{recursive:true})
+ const p=await b.newPage()
+ const errors=[]
+ p.on('console',msg=>{if(msg.text().includes('Shader Error'))errors.push(msg.text())})
+ p.on('pageerror',e=>errors.push(e.message))
+ await serve(p)
+ await p.goto(url)
+ console.log('Loaded',await p.title())
+ await p.waitForFunction(()=>document.documentElement.classList.contains('live'),null,{timeout:90000})
+ await p.addStyleTag({content:'html{scroll-behavior:auto}'})
+ const stops=p.locator('[data-step]')
+ assert.equal(await stops.count(),12)
+ for(const [width,height] of [[1440,900],[390,844],[320,640],[640,820],[768,1024],[1024,768],[844,390]]){
+   await p.setViewportSize({width,height})
+   for(let j=0;j<12;j++){
+     if(process.env.QUICK&&j!==2&&j!==3)continue
+     await stops.nth(j).evaluate(e=>e.scrollIntoView())
+     await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))))
+     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+     if([320,390,1440].includes(width)||j===2)await p.screenshot({timeout:120000,path:'proof/'+width+'-'+j+'.png'})
+   }
+   console.log('Rendered',width)
+ }
+ await p.locator('summary').click()
+ await p.keyboard.press('Escape')
+ assert.equal(await p.locator('details').getAttribute('open'),null)
+ await p.locator('summary').click()
+ await p.locator('nav a').nth(2).click()
+ await p.waitForURL('**/#the-discovery')
+ await p.waitForFunction(()=>document.querySelector('#count').textContent==='III / VII')
+ await p.emulateMedia({reducedMotion:'reduce'})
+ await p.locator('.still').first().waitFor()
+ await p.setViewportSize({width:320,height:640})
+ await p.addStyleTag({content:'html{font-size:200%}'})
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),320)
+ assert.deepEqual(errors,[])
+ await p.setContent('<iframe src="'+url+'?embed=1"></iframe>')
+ await p.frameLocator('iframe').locator('main').waitFor()
+ assert.equal(await p.frameLocator('iframe').locator('footer').isVisible(),false)
+ const plain=await b.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}})
+ await serve(plain)
+ await plain.goto(url+'#fragment-collapse')
+ assert.ok(await plain.locator('#fragment-collapse .still').isVisible())
+ console.log('Interaction and fallback checks passed')
+}finally{await b.close()}
