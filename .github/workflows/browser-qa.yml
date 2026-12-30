@@ -1,4 +1,4 @@
-name: Orbit mobile layout QA
+name: Orbit R2 built document QA
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: |
-          python3 -m http.server 8000 >/tmp/orbit-server.log 2>&1 &
+          node build.mjs
           node tests/browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()

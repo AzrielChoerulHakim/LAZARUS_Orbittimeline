@@ -30,7 +30,7 @@ h2,small{display:block;color:#b2b0a7;margin:0 0 1.4rem}
 h2:before{content:'';display:inline-block;width:2.6rem;height:1px;background:#b46b42;vertical-align:middle;margin-right:1rem}
 main a,main a+small{margin-top:2rem}
 footer{position:relative;background:#080b10;flex-wrap:wrap;padding-block:2rem}
-@media(min-width:768px) and (min-height:600px){
+@media(min-width:1000px) and (min-height:600px){
 [data-step]{grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;padding-inline:6vw}
 [data-step] div{grid-area:1/1/2/6}
 .still{grid-area:1/6/2/13;height:79svh}
@@ -41,7 +41,7 @@ h1{font-size:min(8.6vw,15vh)}
 .live [data-step]:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080b10ed,#080b1088 38%,transparent 60%)}
 .live #the-anatomy:before{transform:scaleX(-1);background:linear-gradient(90deg,#080b10,#080b10db 39%,transparent 65%)}
 }
-@media(max-width:767px),(max-height:599px){
+@media(max-width:999px),(max-height:599px){
 .live canvas{height:51svh;mask-image:linear-gradient(black 76%,transparent)}
 .live [data-step]{padding-top:49svh;align-content:start;background:linear-gradient(transparent 40svh,#080b10 49svh)}
 [data-step] div{background:#080b10}
@@ -52,5 +52,14 @@ h1{font-size:min(14vw,4.7rem)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 @media(max-width:360px){header{font-size:min(.75rem,3.5vw)}}
-@media(min-width:768px) and (max-width:1023px) and (min-height:600px){h1{font-size:8vw}.verse{font-size:4.5vw}}
-@media(min-width:768px) and (min-height:600px){[data-step] div{min-width:0}}
+@media(min-width:1000px) and (max-width:1023px) and (min-height:600px){h1{font-size:8vw}.verse{font-size:4.5vw}}
+@media(min-width:1000px) and (min-height:600px){[data-step] div{min-width:0}}
+
+@media(min-width:1000px) and (min-height:600px){
+ #the-silence div,#the-return div{align-self:end;margin-top:24vh}
+ #the-approach div{margin-bottom:19vh}
+ #the-eclipse div{grid-column:1/5}
+ article:nth-of-type(even) div{margin-top:29vh}
+ article:nth-of-type(odd) div{margin-bottom:18vh}
+}
+@media(max-height:480px){.live canvas{height:48svh}.live [data-step]{padding-top:47svh}h1{font-size:2.5rem}}

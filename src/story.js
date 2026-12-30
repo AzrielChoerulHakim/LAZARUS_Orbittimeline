@@ -2,7 +2,7 @@ const stops=[...document.querySelectorAll('[data-step]')]
 const menu=document.querySelector('details'), links=[...menu.querySelectorAll('a')]
 const count=document.querySelector('#count'),root=document.documentElement
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const wide=matchMedia('(min-width:768px) and (min-height:600px)')
+const wide=matchMedia('(min-width:1000px) and (min-height:600px)')
 let world,frame,offsets,active=-1,loading=false
 function paint(){
   frame=0

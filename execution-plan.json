@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/LAZARUS_Orbittimeline",
-    "baseCommit": "1cadb02c7380a4e147c90f87efd39ff93d289536",
+    "baseCommit": "bece1f6e1e44e9b9a5eae0b6b27393c0510b4b8a",
     "osRevision": "199214c0aac8de3a5aeb427d4a73885b32120afb"
   },
   "task": {
     "type": "new-design",
-    "objective": "Celestial Archaeology follows one ruined monument through seven camera compositions.",
+    "objective": "R2 reconstruct the fractured arcade, five distinct relics and eclipse. Self-contained production document.",
     "surfaces": [
       "ui",
       "motion"
@@ -27,7 +27,10 @@
       "TONE_OF_VOICE.md",
       "type-specimens.html",
       "scroll-plan.json",
-      "reference-engineering-plan.json"
+      "reference-engineering-plan.json",
+      "build.mjs",
+      "vercel.json",
+      ".github/workflows/browser-qa.yml"
     ],
     "preserve": [
       "Embed contract and Lazarus gallery and service destinations"
@@ -202,7 +205,7 @@
     "environment": "Headless Chromium 158, SwiftShader, Playwright. See qa/review.md for candidate scope.",
     "checks": [],
     "limitations": [
-      "Predeploy evidence incomplete. Independent review and production status pending."
+      "Public asset requests returned 403 during baseline review. Inspect production separately."
     ]
   },
   "engineering": {
@@ -214,7 +217,7 @@
       }
     ],
     "rollback": {
-      "sourceCommit": "1cadb02c7380a4e147c90f87efd39ff93d289536",
+      "sourceCommit": "bece1f6e1e44e9b9a5eae0b6b27393c0510b4b8a",
       "procedure": "Revert scoped polish commit (new commit), restore exact baseline source if needed.",
       "trigger": "Core flow, readability or image composition regression.",
       "dataRecovery": "No data changes."

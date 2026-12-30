@@ -1,11 +1,12 @@
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
-const url='http://orbit.test/'
+const url=process.env.PUBLIC_URL||'http://orbit.test/'
 async function serve(page){
+ if(process.env.PUBLIC_URL)return
  await page.route(url+'**',route=>{
    const path=new URL(route.request().url()).pathname.slice(1)||'index.html'
-   return /^(index.html|src\/[\w.-]+)$/.test(path)?route.fulfill({path}):route.abort()
+   return /^(index.html|src\/[\w.-]+)$/.test(path)?route.fulfill({path:path==='index.html'?'dist/index.html':path}):route.abort()
  })
  if(process.env.OFFLINE)await page.route('https://**',r=>r.abort())
 }
@@ -18,12 +19,16 @@ try{
  p.on('pageerror',e=>errors.push(e.message))
  await serve(p)
  await p.goto(url)
+ await p.waitForFunction(()=>document.querySelector('canvas')?.dataset.calls>0,null,{timeout:90000})
  console.log('Loaded',await p.title())
  await p.waitForFunction(()=>document.documentElement.classList.contains('live'),null,{timeout:90000})
  await p.addStyleTag({content:'html{scroll-behavior:auto}'})
+ assert.equal(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(8, 11, 16)')
+ await p.evaluate(()=>document.fonts.ready)
+ assert.ok(await p.evaluate(()=>document.fonts.check('500 40px "Bodoni Moda"')))
  const stops=p.locator('[data-step]')
  assert.equal(await stops.count(),12)
- for(const [width,height] of [[1440,900],[390,844],[320,640],[640,820],[768,1024],[1024,768],[844,390]]){
+ for(const [width,height] of [[1440,900],[390,844],[320,640],[640,820],[768,1024],[1024,768],[844,390],[1920,1080]]){
    await p.setViewportSize({width,height})
    for(let j=0;j<12;j++){
      if(process.env.QUICK&&j!==2&&j!==3)continue
@@ -34,6 +39,10 @@ try{
    }
    console.log('Rendered',width)
  }
+ await stops.nth(0).evaluate(e=>e.scrollIntoView())
+ await p.waitForFunction(()=>document.querySelector('#count').textContent==='I / VII')
+ console.log('Render metrics',await p.locator('canvas').evaluate(c=>({...c.dataset})))
+ assert.ok(await p.locator('canvas').evaluate(c=>Number(c.dataset.triangles)>1000))
  await p.locator('summary').click()
  await p.keyboard.press('Escape')
  assert.equal(await p.locator('details').getAttribute('open'),null)

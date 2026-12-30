@@ -1,0 +1,11 @@
+import {readFileSync as read,writeFileSync,mkdirSync} from 'node:fs'
+const source=name=>read('src/'+name,'utf8')
+const css=source('story.css').replace(/url\(([^)]+\.woff2)\)/g,(_,name)=>'url(data:font/woff2;base64,'+read('src/'+name).toString('base64')+')')
+const world=source('world.js').replace("import * as T from './three.module.min.js'",'').replace('export function build','function build')
+const js="import * as T from 'data:text/javascript;base64,"+read('src/three.module.min.js').toString('base64')+"'\n"+world+'\n'+source('story.js').replace("(await import('./world.js')).build(document.querySelector('canvas'))","build(document.querySelector('canvas'))")
+const html=read('index.html','utf8').replace(/<link rel="stylesheet".*\n<link rel="preload".*/,()=>'<style>'+css+'</style>').replace('<script type="module" src="src/story.js"></script>',()=>'<script type="module">'+js+'</script>')
+if(html.includes('src/story.')||!html.includes('data:font/woff2'))throw Error('Incomplete document')
+mkdirSync('dist',{recursive:true})
+writeFileSync('dist/index.html',html)
+for(const name of ['THREE','bodoni-moda','inter','ibm-plex-mono'])writeFileSync('dist/'+name+'-LICENSE.txt',read('src/'+name+'-LICENSE.txt'))
+console.log('HTML bytes',Buffer.byteLength(html))
