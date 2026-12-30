@@ -63,3 +63,5 @@ h1{font-size:min(14vw,4.7rem)}
  article:nth-of-type(odd) div{margin-bottom:18vh}
 }
 @media(max-height:480px){.live canvas{height:48svh}.live [data-step]{padding-top:47svh}h1{font-size:2.5rem}}
+
+@media(min-width:1000px) and (min-height:600px){#the-discovery div{max-width:none}#the-discovery h1{font-size:min(8.4vw,15vh)}}

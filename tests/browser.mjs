@@ -37,6 +37,7 @@ try{
      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
      if([320,390,1440].includes(width)||j===2)await p.screenshot({timeout:120000,path:'proof/'+width+'-'+j+'.png'})
    }
+   assert.ok(await p.locator('h1').evaluate(h=>h.clientHeight<2.2*parseFloat(getComputedStyle(h).lineHeight)), 'Title wraps beyond two lines at '+width)
    console.log('Rendered',width)
  }
  await stops.nth(0).evaluate(e=>e.scrollIntoView())
